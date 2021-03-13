@@ -448,7 +448,7 @@ _Está función está diseñada para que se active cuando se elimina un elemento
   }
 ```
 
-_Está función se encarga de calcular el total, tomando en cuenta el precio de todos los elementos dentro del carrito. Este itera cada elemento de el array ``cart`` y como esta guarda la ``ìd`` de los elementos, filtra ``dataCart`` con las coincidencias de esta ``id`` por lo tanto, obtiene su precio y los suma. Ek descuento se tiene en ceunta para hallar el total de cada elemento._
+_Está función se encarga de calcular el total, tomando en cuenta el precio de todos los elementos dentro del carrito. Este itera cada elemento del array ``cart`` y como esta guarda la ``ìd`` de los elementos, filtra ``dataCart`` con las coincidencias de esta ``id`` por lo tanto, obtiene su precio y los suma. Ek descuento se tiene en ceunta para hallar el total de cada elemento._
 ```js
  function calculateTotal() {
     // Clean previous price
@@ -468,4 +468,56 @@ _Está función se encarga de calcular el total, tomando en cuenta el precio de 
     // render price in html
     $total.textContent = twoDecimals;
   }
+```
+
+_Está función limpia todos los datos, es decir, se encarga de borrar todo, tanto el contenido HTML con el carrito, y limpiar el ``LocalStorage``. Está función limpia todos los datos, es decir, se encarga de borrar todo, tanto el contenido HTML con el carrito, y limpiar el ``LocalStorage``. Y se activa al dar click al botón "Vaciar" cuya referencia es ``$emptyButton``._
+```js
+  function removeCart() {
+    // clean save products
+    dataCart = [];
+    cart = [];
+    document.querySelector("#items").innerHTML = "";
+    // render changes
+    renderCart();
+    renderItems();
+    calculateTotal();
+    // delete localstorage
+    localStorage.clear();
+  }
+
+ // events
+  $emptyButton.addEventListener("click", removeCart);
+```
+
+_Estas funciones sólo se encargan de obtener los cargar y obtener los datos respectivamente. La última modifica el contenido de ``cart`` que es la variable encarga de contener los datos con la key ``cart`` del ``LocalStorage``._
+```js
+ function saveCartInLocalStorage() {
+    myLocalStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function loadLocalStorageCart() {
+    // exist cart?
+    if (myLocalStorage.getItem("cart") !== null) {
+      // load data
+      cart = JSON.parse(myLocalStorage.getItem("cart"));
+    }
+  }
+```
+_Está función se encarga de añadir un elemento al array ``cart``, lo que añade, es la ``id`` que se encuentra en un atributo llamado ``marker`` del item, esto hace que aumente la cantidad del producto. Por eso llama a las otras funciones, para refrescar los datos que se muestran al usuario, después de que queremos aumentar la cantidad de un producto. Por últimos hacemos una llamada a las funciones necesarias para mostrar al usuario el contenido del carrito. En estás como anteriormente se vio, se tienen en cuenta si hay productos._
+```js
+  function addCart() {
+    // add Nodo to own cart
+    cart.push(this.getAttribute("marker"));
+    // calc total
+    calculateTotal();
+    // render content cart
+    renderCart();
+    // Update LocalStorage
+    saveCartInLocalStorage();
+  }
+
+  loadLocalStorageCart();
+  renderItems();
+  calculateTotal();
+  renderCart();
 ```
