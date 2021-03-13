@@ -266,10 +266,206 @@ const addProductCart = async (e) => {
 ***
 _El archivo ``\public\js\cart.js`` es el encargado de realizar la lógica relacionada con el carrito. Obtiente los productos provinientes de la vista principal por medio del ``LocalStorage``. Así que los productos en el carrito serán persistentes en la máquina del usuario. Las funcionabilidades son:_
 
-* Generación de productos a partir de un JSON.
+* Generación de productos a partir de un JSON, estos datos vienen desde la API.
 * Añadir producto al carrito.
-* Enumerar los productos del carrito, evitando repeticiones.
 * Enumerar los productos del carrito, evitando repeticiones.
 * Eliminar productos del carrito.
 * Vacía el carrito.
 * Calcular precio total.
+
+_Apenas se cargue la página, tomaremos los valores guardados del ``LocalStorage`` recordando que allí se almacenan los elementos guardados en la vista principal. Obtendremos los datos, y los asignaremos a la variable ``dataCart`` que será la encargada de almacenar el contenido de los datos guardados en el ``LocalStorage``, para después ser renderizado en el DOM. También agregamos solo la ``id`` a ``contentCartSelected``, seguidamente esta se añadirá a ``cart`` que es una ``key`` del ``LocalStorage`` que se encarga de hacer persistentes los datos de la cantidad de productos seleccionados, la cantidad y   el valor total._
+
+```js
+  // Variables
+  let dataCart = JSON.parse(localStorage.getItem("product-value")) || [];
+
+  //obtain data contentcar
+  let contentCartSelected = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+  dataCart.map((element) => {
+    // type of string element.id require for match with the other data
+    contentCartSelected.unshift(String(element.id));
+  });
+
+  localStorage.setItem("cart", JSON.stringify(contentCartSelected));
+```
+
+_En estas variables haremos referencia a los elementos del DOM que se modificarán, declaramos el ``total`` que será el cálculo entre todos los precios de los productos en el carrito, y ``cart`` será la referencia que tendremos por cada elemento en el ``LocalStorage`` mediante su ``id``, así que este será un array de ``ìd``._
+
+```js
+  const $items = document.querySelector("#items");
+  let cart = [];
+  let total = 0;
+  const $cartElement = document.querySelector("#cart");
+  const $total = document.querySelector("#total");
+  const $emptyButton = document.querySelector("#boton-delete");
+```
+_Esta función es la encargada de crear el contenido HTML, donde cada elemento contiene su imagen, titulo, subtotal, total y un botón que despliega un evento ``addCart()``. Toma el array ``dataCart``, y por cada elemento que haya, renderiza su contenido._
+
+```js
+function renderItems() {
+    for (let info of dataCart) {
+      // structure
+      let myNode = document.createElement("div");
+      myNode.classList.add("curso", "animate__animated", "animate__fadeIn");
+      // Image
+      let myNodeImage = document.createElement("img");
+      myNodeImage.classList.add("imagen-curso");
+      myNodeImage.setAttribute("src", info["url_image"]);
+      // info-curso
+      let myNodeInfoCurso = document.createElement("div");
+      myNodeInfoCurso.classList.add("info-curso");
+      // title
+      let myNodeTitle = document.createElement("h4");
+      myNodeTitle.textContent = info["name"];
+
+      // Price
+      let myNodePrice = document.createElement("div");
+      myNodePrice.classList.add("precio");
+      //paragraph regular
+      let myNodeParagraphRegular = document.createElement("p");
+      myNodeParagraphRegular.classList.add("regular");
+      myNodeParagraphRegular.textContent = "$" + info["price"];
+
+      //paragraph offert
+      let myNodeParagraphOffert = document.createElement("p");
+      myNodeParagraphOffert.classList.add("oferta");
+      myNodeParagraphOffert.textContent = `$${
+        info["price"] - (info["discount"] * info["price"]) / 100
+      }`;
+
+      // button plus (+)
+      let myNodeButton = document.createElement("button");
+      myNodeButton.classList.add("button-cart", "plus-button");
+      myNodeButton.textContent = "+";
+      myNodeButton.setAttribute("marker", info["id"]);
+      myNodeButton.addEventListener("click", addCart);
+
+      // insert
+      myNodePrice.appendChild(myNodeParagraphRegular);
+      myNodePrice.appendChild(myNodeParagraphOffert);
+
+      myNode.appendChild(myNodeImage);
+      myNodeInfoCurso.appendChild(myNodeTitle);
+      myNodeInfoCurso.appendChild(myNodePrice);
+      myNodeInfoCurso.appendChild(myNodeButton);
+      myNode.appendChild(myNodeInfoCurso);
+      $items.appendChild(myNode);
+    }
+  }
+```
+
+_Está función se encarga de mostrar la descripción y cantidad de los ítems en el carrito. Además, si no hay datos en ``dataCart`` despliega una retroalimentación al usuario._
+
+```js
+ function renderCart() {
+    if (dataCart.length === 0) {
+      const elementCourses = document.querySelector(".cursos");
+      elementCourses.innerHTML = "";
+      let paragraph = document.createElement("p");
+      paragraph.classList.add("text-center");
+      paragraph.textContent = "No hay elementos en el carrito";
+      elementCourses.appendChild(paragraph);
+      return;
+    }
+    // remove  html
+    $cartElement.textContent = "";
+    // remove duplicates
+    let cartNoDuplicate = [...new Set(cart)];
+    // generate Nodes from cart
+    cartNoDuplicate.forEach(function (item, indice) {
+      // Obtain the item we need from the database variable
+      let myItem = dataCart.filter(function (itemBaseDatos) {
+        return itemBaseDatos["id"] == item;
+      });
+      // Counts the number of times the product is repeated
+      let numberOfItemUnits = cart.reduce(function (total, itemId) {
+        return itemId === item ? (total += 1) : total;
+      }, 0);
+      // Create the node of the cart item
+      let myNode = document.createElement("li");
+      myNode.classList.add("list-group-item");
+
+      //paragraph child node
+      let paragraphInfoContentItem = document.createElement("p");
+      paragraphInfoContentItem.textContent = `${numberOfItemUnits} x ${myItem[0]["name"]} - $${myItem[0]["price"]}`;
+      // button for delete
+      let myButton = document.createElement("button");
+      myButton.classList.add("button-cart", "deleteItem");
+      myButton.textContent = "X";
+      myButton.style.marginLeft = "1rem";
+      myButton.setAttribute("item", item);
+      myButton.addEventListener("click", deleteItemCart);
+      // mix nodos
+      myNode.appendChild(paragraphInfoContentItem);
+      myNode.appendChild(myButton);
+      $cartElement.appendChild(myNode);
+    });
+  }
+
+```
+_Esta función elimina el item seleccionado por el usuario, su función es sencilla, pero lo clave es el llamado a otras funciones. Primero obtiene la referencia única del elemento, después modifica ``cart``, donde indica que devuelva un nuevo array que no contenga el elemento seleccionado.  Llama a ``renderCart()`` esta toma los nuevo valores (porque se modificó ``cart``). Llama a la función de calcular, hace un update del ``LocalStorage``. También con la función ``renderIntemsWhenDeleteItemCart`` se encarga de refrescar a los ítems, haciendo match con el elemento eliminado del carrito._
+```js
+ function deleteItemCart() {
+    // Obtain the product ID that is in the button pressed
+    let id = this.getAttribute("item");
+    // remove all products
+    cart = cart.filter(function (cartId) {
+      return cartId !== id;
+    });
+    // render cart again
+    renderCart();
+    // calculate new price
+    calculateTotal();
+    // Update LocalStorage
+    saveCartInLocalStorage();
+
+    //renderItemsByid
+    renderIntemsWhenDeleteItemCart(id);
+  }
+```
+_Está función está diseñada para que se active cuando se elimina un elemento del carro, y de esta forma actualizar los ítems seleccionados en la vista principal. Este filtra los elementos que no correspondan con el parámetro `id`. Y de esta forma vuelve a guardar los datos en el `LocalStorage`. Además, limpia el nodo donde se encuentran los ítems y renderiza nuevamente los ítems._
+```js
+ function renderIntemsWhenDeleteItemCart(id) {
+    //filter datCart Values
+    renderCartContentFilter = dataCart.filter(
+      (dataElement) => dataElement.id != id
+    );
+
+    //save new array filter
+    localStorage.setItem(
+      "product-value",
+      JSON.stringify(renderCartContentFilter)
+    );
+
+    //declare new dataCart Value
+    dataCart = JSON.parse(localStorage.getItem("product-value"));
+
+    //remove html content in #items
+    document.querySelector("#items").innerHTML = "";
+    renderItems();
+  }
+```
+
+_Está función se encarga de calcular el total, tomando en cuenta el precio de todos los elementos dentro del carrito. Este itera cada elemento de el array ``cart`` y como esta guarda la ``ìd`` de los elementos, filtra ``dataCart`` con las coincidencias de esta ``id`` por lo tanto, obtiene su precio y los suma. Ek descuento se tiene en ceunta para hallar el total de cada elemento._
+```js
+ function calculateTotal() {
+    // Clean previous price
+    total = 0;
+    // iterate cart array
+    for (let item of cart) {
+      // obtain every element price
+      let myItem = dataCart.filter(function (itemDataCart) {
+        return itemDataCart["id"] == item;
+      });
+      let discount =
+        myItem[0]["price"] - (myItem[0]["price"] * myItem[0]["discount"]) / 100;
+      total = total + discount || 0;
+    }
+    // Format the total so that it only has two decimal places
+    let twoDecimals = total.toFixed(0);
+    // render price in html
+    $total.textContent = twoDecimals;
+  }
+```
