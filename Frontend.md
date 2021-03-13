@@ -261,3 +261,15 @@ const addProductCart = async (e) => {
   }
 };
 ```
+
+### Archivos JavaScript - cart.js
+***
+_El archivo ``\public\js\cart.js`` es el encargado de realizar la lógica relacionada con el carrito. Obtiente los productos provinientes de la vista principal por medio del ``LocalStorage``. Así que los productos en el carrito serán persistentes en la máquina del usuario. Las funcionabilidades son:_
+
+* Generación de productos a partir de un JSON.
+* Añadir producto al carrito.
+* Enumerar los productos del carrito, evitando repeticiones.
+* Enumerar los productos del carrito, evitando repeticiones.
+* Eliminar productos del carrito.
+* Vacía el carrito.
+* Calcular precio total.
