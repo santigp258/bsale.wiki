@@ -1,7 +1,7 @@
 ## Documentación Frontend
 ***
 
-_En el Frontend se utilizó lo básico de la web; HTML, CSS y JavaScript (vanilla). También utilizando algunas librerías para la experiencia de usuario. Tal como se menciona en el ejercicio_
+_En el Frontend se utilizó lo básico de la web; HTML, CSS y JavaScript (vanilla). También utilizando algunas librerías para la experiencia de usuario. Tal como se menciona en el ejercicio._
 
 _Las rutas del frontend, se contienen dentro de los archivos del servidor, es decir en `\src\public`:_
 ```
@@ -155,7 +155,7 @@ const showElements = async (data) => {
   }
 };
 ```
-_Esta función es llamada recién se carga el elemento. Lo que hace es realizar una petición asíncrona al endpoint ``"api/category"`` para traer las categorías y así mostrarlas en un ``Select`` , el cual con sus valores, permite que podemos consultar a la API según la categoría enviada_
+_Esta función es llamada recién se carga el elemento. Lo que hace es realizar una petición asíncrona al endpoint ``"api/category"`` para traer las categorías y así mostrarlas en un ``select`` , el cual con sus valores, permite consultar a la API según la categoría enviada._
 ```js
 const showCategories = async () => {
   //categories
@@ -174,7 +174,7 @@ const showCategories = async () => {
 
 ```
 
-_Esta función se activa con el evento ``onchange`` del ``select``. Dispara una petición a ``'/api/category/${optionSelected}'`` siendo ``optionSelected`` la categoría selecionada y llama a la funciones ``showElements(dataApi)``; para mostrar todos elementos de la petición y ``resetPaginate()`` para resetear el valor de la paginación_
+_Esta función se activa con el evento ``onchange`` del ``select``. Dispara una petición a ``'/api/category/${optionSelected}'`` siendo ``optionSelected`` la categoría selecionada y llama a la funciones ``showElements(dataApi)``; para mostrar todos elementos de la petición y ``resetPaginate()`` para resetear el valor de la paginación._
 ```js
 //select in onchange event
 const change = async (e) => {
@@ -273,7 +273,7 @@ _El archivo ``\public\js\cart.js`` es el encargado de realizar la lógica relaci
 * Vacía el carrito.
 * Calcular precio total.
 
-_Apenas se cargue la página, tomaremos los valores guardados del ``LocalStorage`` recordando que allí se almacenan los elementos guardados en la vista principal. Obtendremos los datos, y los asignaremos a la variable ``dataCart`` que será la encargada de almacenar el contenido de los datos guardados en el ``LocalStorage``, para después ser renderizado en el DOM. También agregamos solo la ``id`` a ``contentCartSelected``, seguidamente esta se añadirá a ``cart`` que es una ``key`` del ``LocalStorage`` que se encarga de hacer persistentes los datos de la cantidad de productos seleccionados, la cantidad y   el valor total._
+_Cuando se cargue la página, tomaremos los valores guardados del ``LocalStorage`` recordando que allí se almacenan los elementos guardados en la vista principal. Obtendremos los datos, y los asignaremos a la variable ``dataCart`` que será la encargada de almacenar el contenido de los datos guardados en el ``LocalStorage``, para después ser renderizado en el DOM. También agregamos solo la ``id`` a ``contentCartSelected``, seguidamente esta se añadirá a ``cart`` que es una ``key`` del ``LocalStorage`` que se encarga de hacer persistentes los datos de la cantidad de productos seleccionados, la cantidad y   el valor total._
 
 ```js
   // Variables
@@ -448,7 +448,7 @@ _Está función está diseñada para que se active cuando se elimina un elemento
   }
 ```
 
-_Está función se encarga de calcular el total, tomando en cuenta el precio de todos los elementos dentro del carrito. Este itera cada elemento del array ``cart`` y como esta guarda la ``ìd`` de los elementos, filtra ``dataCart`` con las coincidencias de esta ``id`` por lo tanto, obtiene su precio y los suma. Ek descuento se tiene en ceunta para hallar el total de cada elemento._
+_Está función se encarga de calcular el total, tomando en cuenta el precio de todos los elementos dentro del carrito. Este itera cada elemento del array ``cart`` y como esta guarda la ``ìd`` de los elementos, filtra ``dataCart`` con las coincidencias de esta ``id`` por lo tanto, obtiene su precio y los suma. El descuento se tiene en cuenta para hallar el total de cada elemento._
 ```js
  function calculateTotal() {
     // Clean previous price
@@ -470,7 +470,7 @@ _Está función se encarga de calcular el total, tomando en cuenta el precio de 
   }
 ```
 
-_Está función limpia todos los datos, es decir, se encarga de borrar todo, tanto el contenido HTML con el carrito, y limpiar el ``LocalStorage``. Está función limpia todos los datos, es decir, se encarga de borrar todo, tanto el contenido HTML con el carrito, y limpiar el ``LocalStorage``. Y se activa al dar click al botón "Vaciar" cuya referencia es ``$emptyButton``._
+_Está función limpia todos los datos, es decir, se encarga de borrar todo, tanto el contenido HTML con el carrito, y limpiar el ``LocalStorage``. Y se activa al dar click al botón "Vaciar" cuya referencia es ``$emptyButton``._
 ```js
   function removeCart() {
     // clean save products
