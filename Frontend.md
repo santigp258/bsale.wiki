@@ -18,6 +18,7 @@ _Las rutas del frontend, se contienen dentro de los archivos del servidor, es de
 ```
 
 ### Archivos CSS
+***
 _En la ruta `` \public\css`` sólo hay un archivo nombrado como ``app.css``, este se encarga de la mayor parte de CSS de la página web. Para la maquetación del sitio, utilicé el modelo de diseño Flex-box. Es muy versátil a la hora de hacer diseños responsivos de una forma óptima. Aquí un trozo del código CSS:_
 
 ```css
@@ -40,7 +41,9 @@ _En la ruta `` \public\css`` sólo hay un archivo nombrado como ``app.css``, est
 }
 ```
 
-### Archivos JavaScript
+### Archivos JavaScript - app.js
+***
+
 _El archivo ``\public\js\app.js`` es el encargado de realizar las peticiones asíncronas a una Api Rest, hacer paginación de los datos, tener buscador y filtrar por categorías._
 
 _Definiendo la función ``getElements()`` hacemos una petición asíncrona a la Api, donde retornaremos una promesa, que se resolverá según la necesitemos en el flujo del programa.
@@ -229,4 +232,32 @@ const redirect = () => {
 //call functions
 showElements(dataApi);
 showCategories();
+```
+_Esta función, aunque es del carrito de compras, el porqué de que este en este archivo, es que se debe comunicar con la otra vista, y esa forma es enviar los valores que el usuario seleccione para almacenarlos en el ``LocalStorage``. Por eso la función recibe por medio de un evento  ``onclick`` la ``id`` del elemento para añadirlo al carrito. Seguidamente realiza una petición a ``'/api/${id}'``. Con esto, el servidor responderá con un objeto, que es único; por eso utilizamos la ``ìd``. El objeto de respuesta, lo guarda en el ``LocalStorage`` y si el usuario vuelve a seleccionar el mismo elemento, este no se agregará, ya que no puede estar repetido. Así que cuando haya ese error se lanzará una alerta con la librería **SweetAlert2**, y también si el proceso de inserción es correcto. Este objeto lo leeremos desde la otra vista para que sea funcional el carrito._
+
+```js
+/* CART */
+const addProductCart = async (e) => {
+  const id = e.target.value;
+  const res = await fetch(`api/product/${id}`);
+  let data = await res.json();
+  //items localstorage
+  let cart = JSON.parse(localStorage.getItem("product-value")) || [];
+
+  //no repeat same element in the array
+  const validate = cart.find((element) => element.id === data.id);
+  if (!validate) {
+    cart.unshift(data);
+    localStorage.setItem("product-value", JSON.stringify(cart));
+    //show alert
+    swal({
+      title: "Se ha agregado el producto al carrito",
+      text: "¡Revisa tus compras!",
+      icon: "success",
+      button: "¡Ok!",
+    });
+  } else {
+    swal("¡Hubo un error!", "Ya ha añadido este elemento a su carrito", "warning");
+  }
+};
 ```
