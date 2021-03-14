@@ -49,7 +49,7 @@ _El archivo ``\public\js\app.js`` es el encargado de realizar las peticiones as�
 _Definiendo la función ``getElements()`` hacemos una petición asíncrona a la Api, donde retornaremos una promesa, que se resolverá según la necesitemos en el flujo del programa.
 Además, definimos las variables ``pageNumber``, ``pagesiZe``, que serán las encargadas de determinar el número de páginas y elementos a mostrar, respectivamente. Por último ``dataApi`` recibirá la promesa de la función que definimos antes (está se resolverá cuando la pasemos como argumento, es decir otra función asíncrona la resolverá).
 La función ``paginate()`` se encargará de devolver un intervalo, es decir retornará un array modificado teniendo en cuenta la cantidad de elementos del array que le pasen a la función. Esto es clave para hacer la paginación posible.
-Las funciones ``nextPage()`` y ``previousPage()`` incrementaran y decrementaran respectivamente, la variable que se encarga de contener la navegación de la paginación. Por último, ``resetPaginate()`` hará que no se acumule el intervalo de la página, por ende no hayan errores._
+Las funciones ``nextPage()`` y ``previousPage()`` incrementarán y decrementarán respectivamente, la variable que se encarga de contener la navegación de la paginación. Por último, ``resetPaginate()`` hará que no se acumule el intervalo de la página, por ende no hayan errores._
 
 ```js
 const getElements = async () => {
@@ -81,7 +81,7 @@ const resetPaginate = () => {
 };
 ```
 
-_Esta función es muy importante, ya que se encarga de mostrar cada elemento, es decir, la función se llama cada vez que hacemos una búsqueda o elegimos otra categoría. Por su parte, se encarga de resolver la promesa de la ``dataApi``. Al momento de llamarla, comprueba si los datos no vienen vacíos, si el caso, muestra que no se encontraron resultados, además si los elementos tardan en llegar muestra un preloader. El código está comentado paso por paso._
+_Esta función es muy importante, ya que se encarga de mostrar cada elemento, es decir, la función se llama cada vez que hacemos una búsqueda o elegimos otra categoría. Por su parte, se encarga de resolver la promesa de la ``dataApi``. Al momento de llamarla, comprueba si los datos no vienen vacíos, si es el caso, muestra que no se encontraron resultados, además si los elementos tardan en llegar muestra un preloader. El código está comentado paso por paso._
 
 ```js
 const showElements = async (data) => {
@@ -174,7 +174,7 @@ const showCategories = async () => {
 
 ```
 
-_Esta función se activa con el evento ``onchange`` del ``select``. Dispara una petición a ``'/api/category/${optionSelected}'`` siendo ``optionSelected`` la categoría selecionada y llama a la funciones ``showElements(dataApi)``; para mostrar todos elementos de la petición y ``resetPaginate()`` para resetear el valor de la paginación._
+_Esta función se activa con el evento ``onchange`` del ``select``. Dispara una petición a ``'/api/category/${optionSelected}'`` siendo ``optionSelected`` la categoría selecionada y llama a la funciones ``showElements(dataApi)``; para mostrar todos los elementos de la petición y ``resetPaginate()`` para resetear el valor de la paginación._
 ```js
 //select in onchange event
 const change = async (e) => {
@@ -192,7 +192,7 @@ const change = async (e) => {
 ```
 _Esta función se activa con el evento ``onkeyup`` del input de búsqueda o ``onsubmit`` del form. Permite hacer una búsqueda por el valor que tenga el input, es decir al momento de ingresar contenido. Si la opción por defecto del  ``select`` está activa, este buscará entre todos los elementos sin importar la categoría, pero si alguna otra opción del ``select`` está activa, este filtrará la búsqueda por los resultados que coincidan con la categoría seleccionada._
 
-_La función ``redirect()`` se activa cuando se da click al carrito de compras, para redirigirlo a la vista del carrito. Por último se debe proceder a llamar a ``showElements(dataApi)`` ``showCategories()`` porque son lo primero que se debe mostrar al usuario._
+_La función ``redirect()`` se activa cuando se da click al carrito de compras, para redirigir al usuario a la vista del carrito. Por último se debe proceder a llamar a ``showElements(dataApi)`` y ``showCategories()`` porque son lo primero que se debe mostrar._
 
 ```js
 //search
