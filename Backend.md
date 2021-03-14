@@ -46,7 +46,7 @@ app.listen(app.get("port"), () => {
 });
 ```
 ### Archivo de conexión a la Base de Datos
-_En la ruta ``src\database.js`` tenemos nuestra conexión a la base de datos. También es una configuración sencilla. Creamos una nueva conexión haciendo uso del modulo ``mysql``. Definimos los parámetros de nuestra conexión. Nos conectamos mediante la función ``connect()``, y capturamos un error o una respuesta satisfactoria._
+_En la ruta ``src\database.js`` tenemos nuestra conexión a la base de datos. También es una configuración sencilla. Creamos una nueva conexión haciendo uso del módulo ``mysql``. Definimos los parámetros de nuestra conexión. Nos conectamos mediante la función ``connect()``, y capturamos un error o una respuesta satisfactoria._
 ```js
 const mysql = require("mysql");
 
@@ -69,13 +69,13 @@ module.exports = mysqlConn;
 ```
 
 ### Archivo para las rutas
-_La ruta ``src\routes`` contiene un sólo archivo, el cual se encarga de administrar 
+_La ruta ``src\routes`` contiene un solo archivo, el cual se encarga de administrar 
 las peticiones al servidor que se harán desde el Frontend:_
 
 ```
 src\routes\liqueur.js
 ```
-_Primero debemos requerir a ``express`` y utilizaremos su objeto ``Router()`` para manejar las rutas que se encarán de recibir las peticiones. Teniendo el resultado del objeto, guardaremos la variable en una constante ``router`` para hacer la peticion ``router.get('/')`` cuya ruta responderá con la cantidad total de productos traídos desde la base de datos._
+_Primero debemos requerir a ``express`` y utilizaremos su objeto ``Router()`` para manejar las rutas que se encargarán de recibir las peticiones. Teniendo el resultado del objeto, guardaremos la variable en una constante ``router`` para hacer la petición ``router.get('/')`` cuya ruta responderá con la cantidad total de productos traídos desde la base de datos._
 
 ```js
 const express = require("express");
@@ -98,7 +98,7 @@ router.get("/", (req, res) => {
 
 Los otros métodos, se comportan de la misma forma, pero haciendo la petición según corresponda (traer sólo las categorias, buscar por nombre, etc).
 
-_Haciendo un poco de énfasis, con una consulta SQL, este método selecciona todo el contenido de la tabla ``product`` de la base de datos. Gracias a que estamos usando un mudulo llamado mysql, podemos hacer estas peticiones, y retornar todos los de la consulta en formato JSON. Esto nos servirá para requirir desde el cliente._
+_Haciendo un poco de énfasis, con una consulta SQL, este método selecciona todo el contenido de la tabla ``product`` de la base de datos. Gracias a que estamos usando un módulo llamado mysql, podemos hacer estas peticiones, y retornar todos los de la consulta en formato JSON. Esto nos servirá para requirir desde el cliente._
 ```js
 
 //search product by id
@@ -120,7 +120,7 @@ router.get("/product/:id", (req, res) => {
   );
 });
 ```
-_Este método hará una consulta especifica a la base de datos, donde obtiene una categoría mediante una ``id`` como parámetro cuando realicemos una solicitud a su path. Este endpoint será útil para mostrar un ``Select`` con todas las categorías y filtrar las búsquedas._
+_Este método hará una consulta específica a la base de datos, donde obtiene una categoría mediante una ``id`` como parámetro cuando realicemos una solicitud a su path. Este endpoint será útil para mostrar un ``Select`` con todas las categorías y filtrar las búsquedas._
 
 ```js
 router.get("/category/:id", (req, res) => {
