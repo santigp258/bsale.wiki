@@ -47,7 +47,7 @@ _En la ruta `` \public\css`` sólo hay un archivo nombrado como ``app.css``, est
 _El archivo ``\public\js\app.js`` es el encargado de realizar las peticiones asíncronas a una Api Rest, hacer paginación de los datos, tener buscador y filtrar por categorías._
 
 _Definiendo la función ``getElements()`` hacemos una petición asíncrona a la Api, donde retornaremos una promesa, que se resolverá según la necesitemos en el flujo del programa.
-Además, definimos las variables ``pageNumber``, ``pagesiZe``, que serán las encargas de determinar el número de páginas y elementos a mostrar, respectivamente. Por último ``dataApi`` recibirá la promesa de la función que definimos antes (está se resolverá cuando la pasemos como argumento, es decir otra función asíncrona la resolverá).
+Además, definimos las variables ``pageNumber``, ``pagesiZe``, que serán las encargadas de determinar el número de páginas y elementos a mostrar, respectivamente. Por último ``dataApi`` recibirá la promesa de la función que definimos antes (está se resolverá cuando la pasemos como argumento, es decir otra función asíncrona la resolverá).
 La función ``paginate()`` se encargará de devolver un intervalo, es decir retornará un array modificado teniendo en cuenta la cantidad de elementos del array que le pasen a la función. Esto es clave para hacer la paginación posible.
 Las funciones ``nextPage()`` y ``previousPage()`` incrementaran y decrementaran respectivamente, la variable que se encarga de contener la navegación de la paginación. Por último, ``resetPaginate()`` hará que no se acumule el intervalo de la página, por ende no hayan errores._
 
